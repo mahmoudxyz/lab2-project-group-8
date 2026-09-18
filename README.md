@@ -21,6 +21,14 @@ Retrieved from UniProt (reviewed, eukaryotic, non-fragment, length >= 40):
 
 Each set is saved as a TSV (metadata) and a FASTA (sequences).
 
+### Dataset Clustering Summary
+
+| Set | Raw Sequences | Non-Redundant Clusters | 
+| :--- | :---: | :---: | 
+| **Positive** | 2,961 | 1,102 | 
+| **Negative** | 20,974 | 9,084 | 
+
+*Clustered using MMseqs2 connected components (≥30% identity, ≥40% coverage).*
 
 
 ## Git Conventions 
