@@ -4,6 +4,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![DuckDB](https://img.shields.io/badge/DuckDB-analytics-yellow)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-SVM-orange)
+![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)
 ![status](https://img.shields.io/badge/status-WIP-lightgrey)
 
 Binary classification of proteins by whether they carry a **signal peptide**.
