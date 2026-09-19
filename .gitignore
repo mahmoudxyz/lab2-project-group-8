@@ -23,5 +23,7 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
-/analysis.duckdb
-/analysis.duckdb.wal
+
+#duckdb
+*.duckdb
+*.duckdb.wal
