@@ -48,7 +48,15 @@ How many have a TM helix in the first 90 residues (count by DuckDB)
 | train     | 0     | 7266  |
 | train     | 1     | 882   |
 
+### Fold Distribution and Positive-Class Ratio
 
+| Fold | Samples | Positive (%) |
+|------|---------|--------------|
+| 0    | 1,630   | 10.8%        |
+| 1    | 1,630   | 10.9%        |
+| 2    | 1,630   | 10.9%        |
+| 3    | 1,629   | 10.8%        |
+| 4    | 1,629   | 10.8%        |
 
 ## Git Conventions 
 
