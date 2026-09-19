@@ -170,16 +170,17 @@ class Query:
         db.negatives().by_kingdom("Plants").count()
     """
 
-    def __init__(self, db, where=(), columns="*", limit=None, order=None):
+    def __init__(self, db, where=(), columns="*", limit=None, order=None, group=()):
         self.db = db
         self._where = list(where)
         self._columns = columns
         self._limit = limit
         self._order = order
+        self._group = list(group)
 
     def _copy(self, **kw):
         state = dict(where=self._where, columns=self._columns,
-                     limit=self._limit, order=self._order)
+                     limit=self._limit, order=self._order, group=self._group)
         state.update(kw)
         return Query(self.db, **state)
 
@@ -195,6 +196,9 @@ class Query:
 
     def order(self, expr):
         return self._copy(order=expr)
+
+    def group_by(self, *columns):
+        return self._copy(group=list(columns))
 
     # --- derived finders (no SQL needed) ---
     def by_kingdom(self, kingdom):
@@ -227,11 +231,15 @@ class Query:
             con.close()
 
     def count(self):
+        """Total row count, or (with group_by) a DataFrame of counts per group."""
         con = self.db._connect()
         try:
             rel = con.table(self.db.table)
             for cond in self._where:
                 rel = rel.filter(cond)
+            if self._group:
+                cols = ", ".join(self._group)
+                return rel.aggregate(f"{cols}, count(*) AS n", cols).order(cols).df()
             return rel.aggregate("count(*)").fetchone()[0]
         finally:
             con.close()
