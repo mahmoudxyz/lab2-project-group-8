@@ -28,6 +28,13 @@ Each set is saved as a TSV (metadata) and a FASTA (sequences).
 | **Positive** | 2,961 | 1,102 | 
 | **Negative** | 20,974 | 9,084 | 
 
+How many have a TM helix in the first 90 residues (count by DuckDB)
+| Set | Raw (-) Sequences | Non-Redundant (-) Clusters | 
+| :--- | :---: | :---: | 
+| **True** | 2531 | - | 
+| **False** | 18443 | - | 
+
+
 *Clustered using MMseqs2 connected components (≥30% identity, ≥40% coverage).*
 
 
