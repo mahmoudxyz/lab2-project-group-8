@@ -31,8 +31,8 @@ Each set is saved as a TSV (metadata) and a FASTA (sequences).
 How many have a TM helix in the first 90 residues (count by DuckDB)
 | Set | Raw (-) Sequences | Non-Redundant (-) Clusters | 
 | :--- | :---: | :---: | 
-| **True** | 2531 | - | 
-| **False** | 18443 | - | 
+| **True** | 2531 | 930 | 
+| **False** | 18443 | 8154 | 
 
 
 *Clustered using MMseqs2 connected components (≥30% identity, ≥40% coverage).*
