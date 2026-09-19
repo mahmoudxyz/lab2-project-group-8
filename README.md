@@ -23,19 +23,31 @@ Each set is saved as a TSV (metadata) and a FASTA (sequences).
 
 ### Dataset Clustering Summary
 
+*Clustered using MMseqs2 connected components (≥30% identity, ≥40% coverage).*
+
 | Set | Raw Sequences | Non-Redundant Clusters | 
 | :--- | :---: | :---: | 
 | **Positive** | 2,961 | 1,102 | 
 | **Negative** | 20,974 | 9,084 | 
 
+### TM helix Summary
+
 How many have a TM helix in the first 90 residues (count by DuckDB)
+
 | Set | Raw (-) Sequences | Non-Redundant (-) Clusters | 
 | :--- | :---: | :---: | 
 | **True** | 2531 | 930 | 
 | **False** | 18443 | 8154 | 
 
+### Stratified 80/20 split
 
-*Clustered using MMseqs2 connected components (≥30% identity, ≥40% coverage).*
+| Split     | Label | Count |
+|-----------|-------|-------|
+| benchmark | 0     | 1818  |
+| benchmark | 1     | 220   |
+| train     | 0     | 7266  |
+| train     | 1     | 882   |
+
 
 
 ## Git Conventions 
