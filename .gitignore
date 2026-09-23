@@ -24,6 +24,3 @@ env/
 .DS_Store
 Thumbs.db
 
-#duckdb
-*.duckdb
-*.duckdb.wal
