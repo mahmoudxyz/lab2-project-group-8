@@ -58,6 +58,44 @@ How many have a TM helix in the first 90 residues (count by DuckDB)
 | 3    | 1,629   | 10.8%        |
 | 4    | 1,629   | 10.8%        |
 
+
+## Von Heijne: 5-fold cross-validation
+
+A position-specific weight matrix (window −13 to +2 around the cleavage site, SwissProt background) is trained on 3 folds, the threshold θ is chosen on the validation fold (max F1), and performance is measured on the test fold. Each fold serves as the test set once.
+
+**Metrics per test fold:**
+
+| Fold | ACC | Sen | PPV | F1 | MCC | θ |
+|---|---|---|---|---|---|---|
+| 0 | 0.944 | 0.671 | 0.765 | 0.715 | 0.686 | 6.960 |
+| 1 | 0.929 | 0.714 | 0.654 | 0.683 | 0.644 | 6.286 |
+| 2 | 0.936 | 0.750 | 0.704 | 0.726 | 0.691 | 6.125 |
+| 3 | 0.932 | 0.687 | 0.698 | 0.693 | 0.654 | 6.426 |
+| 4 | 0.931 | 0.719 | 0.658 | 0.687 | 0.649 | 6.024 |
+| **Mean ± SE** | **0.934 ± 0.003** | **0.708 ± 0.014** | **0.696 ± 0.020** | **0.701 ± 0.008** | **0.665 ± 0.010** | **6.364 ± 0.164** |
+
+**Confusion matrix per test fold:**
+
+| Fold | TP | FN | FP | TN |
+|---|---|---|---|---|
+| 0 | 114 | 56 | 35 | 1425 |
+| 1 | 125 | 50 | 66 | 1389 |
+| 2 | 138 | 46 | 58 | 1388 |
+| 3 | 125 | 57 | 54 | 1393 |
+| 4 | 123 | 48 | 64 | 1394 |
+| **Total** | **625** | **257** | **277** | **6989** |
+
+The detector finds ~71% of signal peptides and rejects ~96% of non-secretory proteins. Accuracy is inflated by class imbalance (~11% positives), so F1 and MCC are the more informative metrics.
+
+
+**Confusion matrix (5 test folds summed):**
+
+| | Predicted SP | Predicted no SP |
+|---|---|---|
+| **Real SP** | 625 | 257 |
+| **Real no SP** | 277 | 6989 |
+
+
 ## Git Conventions 
 
 The [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) is inspired by, and based heavily on, the Angular Commit Guidelines.
