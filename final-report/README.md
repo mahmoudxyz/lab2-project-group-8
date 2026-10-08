@@ -1,0 +1,1 @@
+We use [typst](https://typst.app/docs/) for writing the final report
