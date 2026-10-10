@@ -32,17 +32,20 @@
 
 = Introduction
 
-#lorem(40) @fig:fpo shows that the above method #lorem(12) @Bag01 wants to
-know about … text follows.
+Signal peptides are short N-terminal amino acid sequences that target nascent secretory and membrane proteins to the endoplasmic reticulum membrane in eukaryotes. During or immediately after translocation across the membrane, the signal peptide is cleaved by signal peptidase complexes, releasing the mature functional protein into the secretory pathway. Structurally, canonical signal peptides exhibit a conserved tripartite architecture comprising a positively charged amino-terminal region (n-region), a central hydrophobic core forming an alpha-helix (h-region), and a neutral, slightly polar carboxy-terminal region (c-region) that defines the cleavage site.
 
-$ sum x + y = Z $ <eq:sum>
-
-#lorem(60)
+Accurate identification of signal peptides and precise cleavage site determination are fundamental tasks in computational biology and functional genomics. Experimental verification through Edman degradation or mass spectrometry remains resource-intensive and difficult to scale across newly sequenced proteomes. Developing automated computational predictors capable of distinguishing secretory signals from non-secretory cytosolic or nuclear sequences is therefore critical for proteome annotation and recombinant protein production.
 
 = Approach
 
-@eq:sum #lorem(30) #cite(<Boffelli03>, form: "prose") might want to know
-about text text text text. #lorem(50)
+To address signal peptide prediction systematically, our methodology is structured into benchmark dataset curation, motif analysis, and progressive statistical modeling. We first establish a high-confidence ground truth dataset derived from manually curated eukaryotic proteins in UniProtKB/Swiss-Prot, enforcing strict experimental evidence criteria to eliminate computational annotation artifacts.
+
+Building upon this curated data, we implement a classical position-specific weight matrix method based on the von Heijne statistical framework. This baseline method captures residue preference around the cleavage boundary, focusing particularly on small, uncharged residues at positions -3 and -1 relative to the cleavage site. To evaluate model robustness and guard against sequence redundancy bias, we employ stratified cross-validation strategies, setting a measurable performance foundation for subsequent feature extraction, sliding-window representations, and machine learning classifiers such as support vector machines.
+
+
+
+
+
 
 = Methods
 == UniProt Retrieval Strategy
