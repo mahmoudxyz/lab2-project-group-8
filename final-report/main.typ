@@ -45,14 +45,16 @@ $ sum x + y = Z $ <eq:sum>
 about text text text text. #lorem(50)
 
 = Methods
+== UniProt Retrieval Strategy
 
-#lorem(70) Several earlier approaches @Yoo03 @Cre03 #lorem(30)
+To create our benchmark dataset for signal peptide prediction, we designed targeted queries on the UniProtKB/Swiss-Prot database through the UniProt search interface and REST API. We selected manually reviewed entries and restricted the taxonomic scope to eukaryotic proteins (Taxonomy ID 2759). When configuring the download format, we selected specific data fields including the UniProt Accession, Entry Name, Organism, Sequence, Length, Subcellular Location, and detailed Feature annotations covering signal peptides and transmembrane regions.
 
-- for a bulleted list, use `-`
-- for a bulleted list, use `-`
-- for a bulleted list, use `-`
+For the positive class, we searched for eukaryotic proteins with an annotated signal peptide feature (ft_signal). To keep only high-confidence sequences, we filtered entries by experimental evidence, requiring codes ECO:0000269 (experimental evidence) or ECO:0000305 (curator inference from literature). We excluded sequence fragments and organellar transit peptides directed to mitochondria or chloroplasts. This selection ensured that each positive sequence carries a verified canonical secretory signal peptide and an unambiguously positioned cleavage site.
 
-#lorem(90)
+For the negative class, we selected eukaryotic proteins experimentally verified to reside in intracellular non-secretory compartments, targeting cytoplasmic and nuclear localizations. We explicitly filtered out proteins annotated with signal peptides, transit peptides, or transmembrane segments overlapping the N-terminal region. By downloading complete sequences alongside their detailed subcellular annotations, we ensured that the negative set represents true non-secretory proteins without contamination from secretory pathways.
+
+
+
 
 #lorem(80)
 
