@@ -56,6 +56,13 @@ For the positive class, we queried full-length eukaryotic entries carrying signa
 For the negative class, we applied a stringent multi-compartment exclusion strategy to prevent contamination from dual-localized or secretly translocated proteins. Candidate sequences were required to have experimental evidence in five non-secretory compartments: cytoplasm (SL-0091), nucleus (SL-0191), nucleolus (SL-0173), cytosol (SL-0209), and centrosome (SL-0204). Crucially, we enforced a negative constraint excluding any protein annotated with localization to secretory pathways, including the endoplasmic reticulum (SL-0095), Golgi apparatus (SL-0132), extracellular space (SL-0112), and cell membrane (SL-0243), alongside entries flagged with signal peptide annotations. This query initially yielded 20,975 entries. Downstream programmatic sequence hygiene removed a single ambiguous non-standard amino acid entry, finalizing the negative cohort at 20,974 sequences. Furthermore, tracking N-terminal transmembrane helices within the first 90 residues partitioned the negative set into 18,443 transmembrane-free sequences and 2,531 transmembrane-containing sequences, resulting in 23,935 total sequences stored in our local DuckDB database (analysis.duckdb).
 
 
+== Redundancy Reduction and Dataset Splitting
+
+High sequence similarity between training and test sets can cause data leakage and lead to overly optimistic performance estimates. To ensure independent datasets, we removed sequence redundancy using the MMseqs2 tool with connected-component clustering. Following strict homology guidelines, we clustered positive and negative sequences separately using a 30% sequence identity threshold and a 40% bidirectional alignment coverage threshold. For each identified cluster, only a single representative sequence was retained.
+
+After clustering, the non-redundant dataset comprised 10,186 representative sequences. We partitioned these sequences into a training set (80%) and an independent benchmarking holdout set (20%) while preserving the proportion of positive and negative classes. The resulting training set contains 8,148 sequences, which was further split into 5 stratified folds for cross-validation experiments and hyperparameter tuning. The benchmarking set contains 2,038 unseen sequences, reserved exclusively for final blind evaluation.
+
+
 #lorem(80)
 
 == This is subheading
