@@ -36,15 +36,14 @@ Signal peptides are short N-terminal amino acid sequences that target nascent se
 
 Accurate identification of signal peptides and precise cleavage site determination are fundamental tasks in computational biology and functional genomics. Experimental verification through Edman degradation or mass spectrometry remains resource-intensive and difficult to scale across newly sequenced proteomes. Developing automated computational predictors capable of distinguishing secretory signals from non-secretory cytosolic or nuclear sequences is therefore critical for proteome annotation and recombinant protein production.
 
+
 = Approach
 
-To address signal peptide prediction systematically, our methodology is structured into benchmark dataset curation, motif analysis, and progressive statistical modeling. We first establish a high-confidence ground truth dataset derived from manually curated eukaryotic proteins in UniProtKB/Swiss-Prot, enforcing strict experimental evidence criteria to eliminate computational annotation artifacts.
+Our approach combines biological domain knowledge with machine learning to build an accurate predictor for signal peptides and their cleavage sites. We divide our pipeline into four main steps: dataset curation, numerical feature extraction, feature selection, and supervised classification.
 
-Building upon this curated data, we implement a classical position-specific weight matrix method based on the von Heijne statistical framework. This baseline method captures residue preference around the cleavage boundary, focusing particularly on small, uncharged residues at positions -3 and -1 relative to the cleavage site. To evaluate model robustness and guard against sequence redundancy bias, we employ stratified cross-validation strategies, setting a measurable performance foundation for subsequent feature extraction, sliding-window representations, and machine learning classifiers such as support vector machines.
+First, we establish a clean eukaryotic ground truth dataset from UniProtKB/Swiss-Prot, applying strict experimental filters to avoid annotation noise. Second, because machine learning models require numerical inputs, we convert protein sequences into feature vectors. We use a sliding window strategy to capture local context around candidate cleavage positions, encoding amino acids with one-hot vectors and physicochemical properties such as hydrophobicity. In addition, we implement the classic von Heijne weight matrix method as an interpretable statistical baseline.
 
-
-
-
+Third, high-dimensional representations can introduce noise and cause overfitting. As non-linear models like Support Vector Machines (SVM) with RBF kernels are sensitive to noisy dimensions, we perform feature selection using techniques such as Random Forest importance to identify the most informative properties. To prevent data leakage and optimistic bias, we evaluate our models using a nested cross-validation protocol, ensuring that feature selection and hyperparameter choices take place strictly inside the training folds.
 
 
 = Methods
