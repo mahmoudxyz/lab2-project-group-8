@@ -63,6 +63,18 @@ High sequence similarity between training and test sets can cause data leakage a
 After clustering, the non-redundant dataset comprised 10,186 representative sequences. We partitioned these sequences into a training set (80%) and an independent benchmarking holdout set (20%) while preserving the proportion of positive and negative classes. The resulting training set contains 8,148 sequences, which was further split into 5 stratified folds for cross-validation experiments and hyperparameter tuning. The benchmarking set contains 2,038 unseen sequences, reserved exclusively for final blind evaluation.
 
 
+== Sequence Redundancy Reduction via Clustering
+
+To prevent sequence homology bias and avoid overoptimistic performance evaluations, we clustered the curated sequences using MMseqs2. For each cluster, a single representative sequence was extracted alongside its associated metadata. Redundancy reduction compressed the positive set from 2,961 initial entries to 1,102 cluster representatives. Similarly, the negative cohort was reduced from 20,974 to 9,084 representative sequences, of which 930 contain transmembrane helices within their first 90 residues. In total, 10,186 non-redundant protein sequences were compiled into our local DuckDB database (clustered table).
+
+
+== Dataset Partitioning and Stratified Cross-Validation Scheme
+
+The non-redundant dataset was partitioned into an 80% training set and a 20% independent benchmark test set using stratified random sampling with a fixed seed (random_state=42) to preserve the original class ratio. This split allocated 8,148 proteins to the training set (882 positive and 7,266 negative entries) and 2,038 proteins to the benchmark set (220 positive and 1,818 negative entries). The distribution of negative proteins with N-terminal transmembrane regions was proportionally preserved, with 747 in the training set and 183 in the benchmark set.
+
+To facilitate hyperparameter optimization and model validation without touching the held-out benchmark data, the 8,148 training sequences were further partitioned into a 5-fold stratified cross-validation scheme. Each fold contains approximately 1,630 sequences with an identical positive class proportion (~10.8% to 10.9%), ensuring balanced training and validation splits across all downstream model evaluations.
+
+
 #lorem(80)
 
 == This is subheading
