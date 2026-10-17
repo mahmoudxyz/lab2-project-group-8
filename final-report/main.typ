@@ -77,13 +77,28 @@ To facilitate hyperparameter optimization and model validation without touching 
 
 == Exploratory Data Analysis and Sequence Statistics
 
-Following redundancy reduction and dataset partitioning, we performed exploratory statistical profiling across the curated sequences to assess structural and taxonomic properties. 
+Following redundancy reduction and dataset partitioning, we performed exploratory statistical profiling across the curated sequences to evaluate their biochemical, taxonomic, and structural characteristics prior to predictive modeling.
 
-Amino acid composition analysis revealed pronounced compositional divergences between the positive and negative cohorts. The positive class exhibits significant enrichment in highly hydrophobic and small residues characteristic of the signal peptide h-region and cleavage core, predominantly leucine (14.8%), alanine (10.4%), and serine (7.7%). In contrast, negatively charged residues (aspartic acid and glutamic acid) are strongly depleted in the N-terminal secretory signals compared to the intracellular negative control sequences.
+First, amino acid frequency distributions revealed clear divergence between secretory signal peptides and non-secretory controls (@fig-aa-comp). Precursor signal peptides demonstrate pronounced enrichment in small and aliphatic hydrophobic residues—predominantly leucine (14.8%), alanine (10.4%), and serine (7.7%)—which form the structural core of the hydrophobic h-region and cleavage boundaries. In contrast, negatively charged residues such as aspartic acid and glutamic acid are depleted across positive N-termini compared to intracellular sequences.
 
-Taxonomic distribution analysis across eukaryotic lineages indicated that the dataset spans 446 distinct species, with model organisms representing the largest cohorts, including _Homo sapiens_ (2,726 entries), _Saccharomyces cerevisiae_ (1,608 entries), and _Arabidopsis thaliana_ (1,289 entries). Crucially, the stratified split preserved identical taxonomic representation across partitions, with Metazoa comprising ~62.0%, Fungi ~23.6%, and Viridiplantae (Plants) ~14.3% in both the benchmark and training subsets.
+Second, taxonomic profiling showed that our non-redundant collection encompasses 446 distinct eukaryotic species, led by heavily annotated model systems including _Homo sapiens_ (2,726 entries), _Saccharomyces cerevisiae_ (1,608 entries), and _Arabidopsis thaliana_ (1,289 entries). As illustrated in @fig-kingdom, the stratified 80/20 partitioning rigorously preserved kingdom proportions across both sets, consisting of ~62.0% Metazoa, ~23.6% Fungi, and ~14.3% Viridiplantae (Plants). Furthermore, while model organisms dominate the sample size, 285 out of the 446 species are singletons with a single sequence representative, highlighting wide evolutionary diversity. Sequence uniqueness checks also confirmed zero duplicate entries across the clustered repository.
 
-Integrity and sanity checks on structural features confirmed strict consistency: cleavage site coordinates were exclusively populated across all 1,102 positive representatives and absent in negatives, whereas N-terminal transmembrane helices within the first 90 residues were tracked solely within the negative set (930 entries, representing 10.2% of the negative class as challenging non-cleavable decoy signals). Finally, sequence length distributions demonstrated that positive precursors are comparatively shorter on average, providing a distinct biological baseline for subsequent feature engineering and predictive modeling.
+Third, a comprehensive evaluation of precursor sequence lengths revealed a marked distributional disparity between secretory and non-secretory classes (@fig-length). Signal peptide-bearing positive proteins display a compact length profile, with a lower quartile ($Q_1$) of 156 residues, a median of 265 residues, an upper quartile ($Q_3$) of 473 residues, and a maximum of 2,218 residues. In sharp contrast, non-secretory negative proteins span a substantially broader distribution, exhibiting a $Q_1$ of 236 residues, a median of approximately 450 residues, a $Q_3$ of 764 residues, and extreme lengths exceeding 7,300 residues. This significant disparity reflects fundamental biological constraints: secretory precursors predominantly comprise compact globular domains, peptide hormones, and extracellular factors, whereas intracellular proteins frequently assemble into extensive multi-subunit enzymatic or cytoskeletal machineries. As observed during exploratory analysis, the fact that over 50% of positive proteins are substantially shorter than negative controls makes sequence length an informative discriminative feature for downstream classification. Finally, feature integrity checks confirmed that cleavage site annotations were strictly confined to the 1,102 positive entries, while N-terminal transmembrane helices were tracked exclusively within the negative set (930 entries, representing 10.2% challenging decoy proteins).
+
+#figure(
+  image("fig_aa_composition.png", width: 95%),
+  caption: [Comparative amino acid percentage composition between verified eukaryotic signal peptides (positive) and non-secretory intracellular proteins (negative).],
+) <fig-aa-comp>
+
+#figure(
+  image("fig_kingdom_split.png", width: 85%),
+  caption: [Proportional distribution of eukaryotic kingdoms across the training (80%) and benchmark (20%) datasets.],
+) <fig-kingdom>
+
+#figure(
+  image("fig_length_distribution.png", width: 75%),
+  caption: [Comparison of precursor sequence length distributions between secretory (positive) and non-secretory (negative) proteins represented as an IQR box plot, highlighting median and quartile spans.],
+) <fig-length>
 
 
 #lorem(80)
