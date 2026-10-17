@@ -75,6 +75,17 @@ The non-redundant dataset was partitioned into an 80% training set and a 20% ind
 To facilitate hyperparameter optimization and model validation without touching the held-out benchmark data, the 8,148 training sequences were further partitioned into a 5-fold stratified cross-validation scheme. Each fold contains approximately 1,630 sequences with an identical positive class proportion (~10.8% to 10.9%), ensuring balanced training and validation splits across all downstream model evaluations.
 
 
+== Exploratory Data Analysis and Sequence Statistics
+
+Following redundancy reduction and dataset partitioning, we performed exploratory statistical profiling across the curated sequences to assess structural and taxonomic properties. 
+
+Amino acid composition analysis revealed pronounced compositional divergences between the positive and negative cohorts. The positive class exhibits significant enrichment in highly hydrophobic and small residues characteristic of the signal peptide h-region and cleavage core, predominantly leucine (14.8%), alanine (10.4%), and serine (7.7%). In contrast, negatively charged residues (aspartic acid and glutamic acid) are strongly depleted in the N-terminal secretory signals compared to the intracellular negative control sequences.
+
+Taxonomic distribution analysis across eukaryotic lineages indicated that the dataset spans 446 distinct species, with model organisms representing the largest cohorts, including _Homo sapiens_ (2,726 entries), _Saccharomyces cerevisiae_ (1,608 entries), and _Arabidopsis thaliana_ (1,289 entries). Crucially, the stratified split preserved identical taxonomic representation across partitions, with Metazoa comprising ~62.0%, Fungi ~23.6%, and Viridiplantae (Plants) ~14.3% in both the benchmark and training subsets.
+
+Integrity and sanity checks on structural features confirmed strict consistency: cleavage site coordinates were exclusively populated across all 1,102 positive representatives and absent in negatives, whereas N-terminal transmembrane helices within the first 90 residues were tracked solely within the negative set (930 entries, representing 10.2% of the negative class as challenging non-cleavable decoy signals). Finally, sequence length distributions demonstrated that positive precursors are comparatively shorter on average, providing a distinct biological baseline for subsequent feature engineering and predictive modeling.
+
+
 #lorem(80)
 
 == This is subheading
