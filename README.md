@@ -1,13 +1,22 @@
 
 # Signal Peptide Prediction
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
-![DuckDB](https://img.shields.io/badge/DuckDB-analytics-yellow)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-SVM-orange)
-![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196?logo=conventionalcommits&logoColor=white)
-![status](https://img.shields.io/badge/status-WIP-lightgrey)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-SVM-F7931E?logo=scikitlearn&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-storage-FFF000?logo=duckdb&logoColor=black)
+![ESM-2](https://img.shields.io/badge/ESM--2-embeddings-EE4C2C?logo=pytorch&logoColor=white)
+![best MCC](https://img.shields.io/badge/best%20MCC-0.95-2E8B57)
+![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white)
 
-Binary classification of proteins by whether they carry a **signal peptide**.
+Predicting whether a protein carries a **signal peptide**, from a von Heijne baseline to SVMs on handcrafted and ESM-2 features.
+
+## Contents
+
+- [Aim](#aim)
+- [Data](#data)
+- [Von Heijne baseline](#von-heijne-5-fold-cross-validation)
+- [SVM predictor](#svm-predictor)
+- [Git conventions](#git-conventions)
 
 ## Aim
 
