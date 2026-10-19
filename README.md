@@ -96,6 +96,25 @@ The detector finds ~71% of signal peptides and rejects ~96% of non-secretory pro
 | **Real no SP** | 264 | 7002 |
 
 
+## SVM predictor
+
+Each protein is turned into one fixed-length feature vector, ranked by a Random Forest, reduced to the top-k, standardised, and classified with an RBF SVM. Model selection (k, C, gamma) runs in an inner 4-fold loop; performance is measured by nested cross-validation on the same five predefined folds, with the signal peptide as the positive class. See `docs/SVM.md` for details.
+
+**5-fold nested cross-validation (mean ± SE):**
+
+| Method | MCC | PPV | Sen | F1 | ACC |
+|---|---|---|---|---|---|
+| von Heijne (PSWM baseline) | 0.670 ± 0.017 | 0.705 ± 0.020 | 0.708 ± 0.027 | 0.705 ± 0.016 | 0.936 ± 0.003 |
+| SVM, composition + hydrophobicity (D=22) | 0.784 ± 0.006 | 0.817 ± 0.005 | 0.797 ± 0.010 | 0.807 ± 0.006 | 0.959 ± 0.001 |
+| SVM, handcrafted features (D=35) | 0.872 ± 0.008 | 0.887 ± 0.010 | 0.886 ± 0.007 | 0.886 ± 0.007 | 0.975 ± 0.002 |
+| SVM, ESM-2 embeddings (D=320) | 0.949 ± 0.005 | 0.969 ± 0.010 | 0.940 ± 0.006 | 0.954 ± 0.004 | 0.990 ± 0.001 |
+| SVM, handcrafted + ESM-2 (D=342) | 0.944 ± 0.006 | 0.963 ± 0.008 | 0.938 ± 0.009 | 0.950 ± 0.005 | 0.989 ± 0.001 |
+
+The handcrafted features (composition, hydrophobicity, charge, tripartite regions, hydrophobic moment, autocorrelation) roughly double the von Heijne MCC. ESM-2 embeddings do best on their own; adding the handcrafted features on top gives no further gain, so the embeddings already capture that signal. A linear-kernel SVM on the handcrafted features reaches 0.777 ± 0.004, close to the RBF, so most of the gain is from the features rather than the kernel.
+
+Notes: ESM-2 was pretrained on UniProt, which likely includes these sequences (not their labels), so that number is optimistic for genuinely novel proteins. The benchmark set is left untouched.
+
+
 ## Git Conventions 
 
 The [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) is inspired by, and based heavily on, the Angular Commit Guidelines.
