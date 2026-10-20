@@ -4,11 +4,10 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-SVM-F7931E?logo=scikitlearn&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-storage-FFF000?logo=duckdb&logoColor=black)
-![ESM-2](https://img.shields.io/badge/ESM--2-embeddings-EE4C2C?logo=pytorch&logoColor=white)
-![best MCC](https://img.shields.io/badge/best%20MCC-0.95-2E8B57)
+![best MCC](https://img.shields.io/badge/best%20MCC-0.90-2E8B57)
 ![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white)
 
-Predicting whether a protein carries a **signal peptide**, from a von Heijne baseline to SVMs on handcrafted and ESM-2 features.
+Predicting whether a protein carries a **signal peptide**, from a von Heijne baseline to SVMs on handcrafted sequence features.
 
 ## Contents
 
@@ -109,21 +108,22 @@ The detector finds ~71% of signal peptides and rejects ~96% of non-secretory pro
 
 Each protein is turned into one fixed-length feature vector, ranked by a Random Forest, reduced to the top-k, standardised, and classified with an RBF SVM. Model selection (k, C, gamma) runs in an inner 4-fold loop; performance is measured by nested cross-validation on the same five predefined folds, with the signal peptide as the positive class. See `docs/SVM.md` for details.
 
-**5-fold nested cross-validation (mean ± SE):**
+**5-fold nested cross-validation: RBF kernel (mean ± SE):**
 
-| Method | MCC | PPV | Sen | F1 | ACC |
-|---|---|---|---|---|---|
-| von Heijne (PSWM baseline) | 0.670 ± 0.017 | 0.705 ± 0.020 | 0.708 ± 0.027 | 0.705 ± 0.016 | 0.936 ± 0.003 |
-| SVM, composition + hydrophobicity (D=22) | 0.784 ± 0.006 | 0.817 ± 0.005 | 0.797 ± 0.010 | 0.807 ± 0.006 | 0.959 ± 0.001 |
-| SVM, handcrafted features (D=35) | 0.872 ± 0.008 | 0.887 ± 0.010 | 0.886 ± 0.007 | 0.886 ± 0.007 | 0.975 ± 0.002 |
-| SVM, ESM-2 embeddings (D=320) | 0.949 ± 0.005 | 0.969 ± 0.010 | 0.940 ± 0.006 | 0.954 ± 0.004 | 0.990 ± 0.001 |
-| SVM, handcrafted + ESM-2 (D=342) | 0.944 ± 0.006 | 0.963 ± 0.008 | 0.938 ± 0.009 | 0.950 ± 0.005 | 0.989 ± 0.001 |
+| Feature set | D | MCC | PPV | Sen | F1 | ACC |
+|---|---|---|---|---|---|---|
+| von Heijne (PSWM baseline) | — | 0.670 ± 0.017 | 0.705 ± 0.020 | 0.708 ± 0.027 | 0.705 ± 0.016 | 0.936 ± 0.003 |
+| core (composition + hydrophobicity) | 22 | 0.784 ± 0.006 | 0.818 ± 0.005 | 0.797 ± 0.010 | 0.807 ± 0.006 | 0.959 ± 0.001 |
+| core + charge | 25 | 0.811 ± 0.007 | 0.837 ± 0.004 | 0.827 ± 0.010 | 0.832 ± 0.006 | 0.964 ± 0.001 |
+| core + regions | 28 | 0.851 ± 0.007 | 0.883 ± 0.007 | 0.851 ± 0.011 | 0.867 ± 0.007 | 0.972 ± 0.001 |
+| core + hydro moment | 24 | 0.790 ± 0.008 | 0.814 ± 0.008 | 0.813 ± 0.017 | 0.813 ± 0.007 | 0.959 ± 0.001 |
+| core + autocorrelation | 27 | 0.835 ± 0.011 | 0.845 ± 0.009 | 0.861 ± 0.012 | 0.853 ± 0.009 | 0.968 ± 0.002 |
+| core + new (regions + moment + autocorr) | 35 | 0.872 ± 0.008 | 0.887 ± 0.010 | 0.886 ± 0.007 | 0.886 ± 0.007 | 0.975 ± 0.002 |
+| all handcrafted groups | 51 | 0.902 ± 0.007 | 0.923 ± 0.013 | 0.903 ± 0.008 | 0.912 ± 0.006 | 0.981 ± 0.001 |
 
-![Per-fold MCC across methods](./final-report/fig_method_comparison.png)
+Variants on the `core + new` row above (all table rows use RBF, default threshold): linear kernel → MCC 0.822 ± 0.009; RBF + tuned threshold → MCC 0.875 ± 0.007.
 
-The handcrafted features (composition, hydrophobicity, charge, tripartite regions, hydrophobic moment, autocorrelation) roughly double the von Heijne MCC. ESM-2 embeddings do best on their own; adding the handcrafted features on top gives no further gain, so the embeddings already capture that signal. A linear-kernel SVM on the handcrafted features reaches 0.777 ± 0.004, close to the RBF, so most of the gain is from the features rather than the kernel.
-
-Notes: ESM-2 was pretrained on UniProt, which likely includes these sequences (not their labels), so that number is optimistic for genuinely novel proteins. The benchmark set is left untouched.
+![Per-fold MCC as handcrafted features are added](./final-report/fig_method_comparison.png)
 
 
 ## Git Conventions 
