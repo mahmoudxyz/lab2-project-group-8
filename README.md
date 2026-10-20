@@ -113,15 +113,16 @@ Each protein is turned into one fixed-length feature vector, ranked by a Random 
 | Feature set | D | MCC | PPV | Sen | F1 | ACC |
 |---|---|---|---|---|---|---|
 | von Heijne (PSWM baseline) | — | 0.670 ± 0.017 | 0.705 ± 0.020 | 0.708 ± 0.027 | 0.705 ± 0.016 | 0.936 ± 0.003 |
-| core (composition + hydrophobicity) | 22 | 0.784 ± 0.006 | 0.818 ± 0.005 | 0.797 ± 0.010 | 0.807 ± 0.006 | 0.959 ± 0.001 |
-| core + charge | 25 | 0.811 ± 0.007 | 0.837 ± 0.004 | 0.827 ± 0.010 | 0.832 ± 0.006 | 0.964 ± 0.001 |
-| core + regions | 28 | 0.851 ± 0.007 | 0.883 ± 0.007 | 0.851 ± 0.011 | 0.867 ± 0.007 | 0.972 ± 0.001 |
-| core + hydro moment | 24 | 0.790 ± 0.008 | 0.814 ± 0.008 | 0.813 ± 0.017 | 0.813 ± 0.007 | 0.959 ± 0.001 |
-| core + autocorrelation | 27 | 0.835 ± 0.011 | 0.845 ± 0.009 | 0.861 ± 0.012 | 0.853 ± 0.009 | 0.968 ± 0.002 |
-| core + new (regions + moment + autocorr) | 35 | 0.872 ± 0.008 | 0.887 ± 0.010 | 0.886 ± 0.007 | 0.886 ± 0.007 | 0.975 ± 0.002 |
-| all handcrafted groups | 51 | 0.902 ± 0.007 | 0.923 ± 0.013 | 0.903 ± 0.008 | 0.912 ± 0.006 | 0.981 ± 0.001 |
+| core (composition + hydrophobicity) | 22 | 0.787 ± 0.005 | 0.819 ± 0.005 | 0.800 ± 0.010 | 0.810 ± 0.005 | 0.959 ± 0.001 |
+| core + charge | 25 | 0.810 ± 0.004 | 0.839 ± 0.005 | 0.822 ± 0.007 | 0.830 ± 0.004 | 0.964 ± 0.001 |
+| core + positional | 26 | 0.844 ± 0.008 | 0.869 ± 0.009 | 0.851 ± 0.010 | 0.860 ± 0.007 | 0.970 ± 0.002 |
+| core + regions | 28 | 0.847 ± 0.006 | 0.877 ± 0.007 | 0.850 ± 0.011 | 0.863 ± 0.005 | 0.971 ± 0.001 |
+| core + hydro moment | 24 | 0.790 ± 0.010 | 0.815 ± 0.007 | 0.812 ± 0.015 | 0.813 ± 0.009 | 0.960 ± 0.002 |
+| core + autocorrelation | 27 | 0.836 ± 0.009 | 0.844 ± 0.009 | 0.864 ± 0.011 | 0.854 ± 0.008 | 0.968 ± 0.002 |
+| core + new (regions + moment + autocorr) | 35 | 0.873 ± 0.008 | 0.887 ± 0.011 | 0.887 ± 0.008 | 0.887 ± 0.007 | 0.975 ± 0.002 |
+| all handcrafted groups | 51 | 0.903 ± 0.006 | 0.929 ± 0.010 | 0.898 ± 0.008 | 0.913 ± 0.005 | 0.981 ± 0.001 |
 
-Variants on the `core + new` row above (all table rows use RBF, default threshold): linear kernel → MCC 0.822 ± 0.009; RBF + tuned threshold → MCC 0.875 ± 0.007.
+All rows use the RBF kernel with the default decision threshold (sign of the decision function).
 
 ![Per-fold MCC as handcrafted features are added](./final-report/fig_method_comparison.png)
 
