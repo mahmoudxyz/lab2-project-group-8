@@ -15,6 +15,7 @@ Predicting whether a protein carries a **signal peptide**, from a von Heijne bas
 - [Data](#data)
 - [Von Heijne baseline](#von-heijne-5-fold-cross-validation)
 - [SVM predictor](#svm-predictor)
+- [Benchmark comparison](#benchmark-held-out-set)
 - [Git conventions](#git-conventions)
 
 ## Aim
@@ -82,26 +83,20 @@ A position-specific weight matrix (window −13 to +2 around the cleavage site, 
 | 4 | 0.929 | 0.619 | 0.690 | 0.653 | 0.614 | 6.554 |
 | **Mean ± SE** | **0.936 ± 0.003** | **0.707 ± 0.027** | **0.705 ± 0.020** | **0.705 ± 0.016** | **0.670 ± 0.017** | **6.430 ± 0.114** |
 
-**Confusion matrix per test fold:**
-
-| Fold | TP | FN | FP | TN |
-|---|---|---|---|---|
-| 0 | 138 | 38 | 68 | 1386 |
-| 1 | 123 | 54 | 51 | 1402 |
-| 2 | 127 | 50 | 36 | 1417 |
-| 3 | 127 | 49 | 60 | 1393 |
-| 4 | 109 | 67 | 49 | 1404 |
-| **Total** | **624** | **258** | **264** | **7002** |
-
-The detector finds ~71% of signal peptides and rejects ~96% of non-secretory proteins. Accuracy is inflated by class imbalance (~11% positives), so F1 and MCC are the more informative metrics.
-
-
 **Confusion matrix (5 test folds summed):**
 
 | | Predicted SP | Predicted no SP |
 |---|---|---|
 | **Real SP** | 624 | 258 |
 | **Real no SP** | 264 | 7002 |
+
+The detector finds ~71% of signal peptides and rejects ~96% of non-secretory proteins. Accuracy is inflated by class imbalance (~11% positives), so F1 and MCC are the more informative metrics.
+
+**Cleavage-site sequence logo (benchmark):**
+
+The hydrophobic h-region and the small residues at −3 and −1 (the von Heijne motif) are clear in the true positives and much weaker in the false negatives.
+
+![Cleavage-site logo: true positives vs false negatives](./final-report/fig_vh_logo_tp_vs_fn.png)
 
 
 ## SVM predictor
@@ -112,9 +107,27 @@ Each protein is turned into one fixed-length feature vector, ranked by a Random 
 
 | MCC | PPV | Sen | F1 | ACC |
 |---|---|---|---|---|
-| 0.903 ± 0.006 | 0.929 ± 0.010 | 0.898 ± 0.008 | 0.913 ± 0.005 | 0.981 ± 0.001 |
+| 0.902 ± 0.007 | 0.925 ± 0.012 | 0.900 ± 0.003 | 0.912 ± 0.006 | 0.981 ± 0.001 |
 
 All handcrafted features (D = 51), RBF kernel, default decision threshold (sign of the decision function).
+
+
+## Benchmark (held-out set)
+
+Both models are trained on the full training set and evaluated once on the untouched benchmark set (1,818 negatives, 220 signal peptides). The SVM uses all handcrafted features (D = 51).
+
+| Metric | von Heijne | SVM |
+|---|---|---|
+| MCC | 0.662 | 0.887 |
+| PPV | 0.633 | 0.911 |
+| Sen | 0.777 | 0.886 |
+| F1 | 0.698 | 0.899 |
+| ACC | 0.927 | 0.978 |
+| Spec | 0.946 | 0.990 |
+| FP rate (all negatives) | 0.054 | 0.010 |
+| FP rate (TM negatives) | 0.251 | 0.082 |
+
+The SVM improves every metric over the baseline and cuts the false-positive rate on transmembrane proteins (the hardest negatives) from 0.25 to 0.08.
 
 
 ## Git Conventions 
