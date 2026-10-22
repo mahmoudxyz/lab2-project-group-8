@@ -101,12 +101,7 @@ The detector finds ~71% of signal peptides and rejects ~96% of non-secretory pro
 Accuracy is inflated by class imbalance (~11% positives), so F1 and MCC are the more
 informative metrics.
 
-**Cleavage-site sequence logo (benchmark):**
 
-The hydrophobic h-region and the small residues at −3 and −1 (the von Heijne motif) are
-clear in the true positives and much weaker in the false negatives.
-
-![Cleavage-site logo: true positives vs false negatives](./final-report/fig_vh_logo_tp_vs_fn.png)
 
 ## SVM predictor
 
@@ -142,6 +137,14 @@ benchmark set (1,818 negatives, 220 signal peptides).
 
 The SVM improves every metric over the baseline and cuts the false-positive rate on
 transmembrane proteins (the hardest negatives) from 0.25 to 0.08.
+
+
+**Cleavage-site sequence logo (benchmark):**
+
+The hydrophobic h-region and the small residues at −3 and −1 (the von Heijne motif) are
+clear in the true positives and much weaker in the false negatives.
+
+![Cleavage-site logo: true positives vs false negatives](./final-report/fig_vh_logo_tp_vs_fn.png)
 
 ## Git conventions
 
