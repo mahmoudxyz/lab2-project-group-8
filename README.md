@@ -166,11 +166,6 @@ Median feature values, true positives (TP, n = 195) vs false negatives (FN, n = 
 
 ![SVM: true positives vs false negatives](final-report/fig_svm_tp_vs_fn.png)
 
-### False negatives: von Heijne
-
-Cleavage-site logos (positions -13 to +2), true positives (n = 171) vs false negatives (n = 49).
-
-![von Heijne: cleavage-site logos, true positives vs false negatives](final-report/fig_vh_logo_tp_vs_fn.png)
 **Cleavage-site sequence logo (benchmark):**
 
 The hydrophobic h-region and the small residues at −3 and −1 (the von Heijne motif) are
