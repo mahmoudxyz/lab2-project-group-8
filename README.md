@@ -139,6 +139,38 @@ The SVM improves every metric over the baseline and cuts the false-positive rate
 transmembrane proteins (the hardest negatives) from 0.25 to 0.08.
 
 
+
+## Error analysis (benchmark)
+
+### False positives and transmembrane proteins
+
+| Method     | FP rate, all negatives | FP rate, TM negatives |
+|------------|------------------------|-----------------------|
+| von Heijne | 99 / 1818 = 0.054      | 46 / 183 = 0.251      |
+| SVM        | 19 / 1818 = 0.010      | 15 / 183 = 0.082      |
+
+### False negatives: SVM
+
+Median feature values, true positives (TP, n = 195) vs false negatives (FN, n = 25).
+
+| Feature                                                   | TP   | FN   |
+|-----------------------------------------------------------|------|------|
+| Signal-peptide length (residues)                          | 22   | 26   |
+| Position of the hydrophobic peak (residue)                | 10   | 20   |
+| Maximum hydrophobicity (first 40 residues)                | 3.50 | 2.72 |
+| Mean hydrophobicity of the h-region (residues 6-19)       | 1.94 | 1.04 |
+| Longest hydrophobic stretch (positions above 1.6)         | 9    | 6    |
+| Net charge of the n-region (residues 1-5)                 | 1    | 1    |
+| Best von Heijne cleavage-site score                       | 8.07 | 5.11 |
+| Leucine fraction (first 22 residues)                      | 0.23 | 0.14 |
+
+![SVM: true positives vs false negatives](final-report/fig_svm_tp_vs_fn.png)
+
+### False negatives: von Heijne
+
+Cleavage-site logos (positions -13 to +2), true positives (n = 171) vs false negatives (n = 49).
+
+![von Heijne: cleavage-site logos, true positives vs false negatives](final-report/fig_vh_logo_tp_vs_fn.png)
 **Cleavage-site sequence logo (benchmark):**
 
 The hydrophobic h-region and the small residues at −3 and −1 (the von Heijne motif) are
