@@ -61,6 +61,7 @@
   copyright: none,
   first-page: 1,
   line-numbers: false,
+  readable: true,   // true = slightly airier spacing, same layout
   serif: "TeX Gyre Termes",
   sans: "TeX Gyre Heros",
   body,
@@ -69,6 +70,12 @@
     _running-authors(authors)
   } else { running-authors }
   let short-title = if short-title == none { context document.title } else { short-title }
+
+  // Readability spacing (only these values change; layout stays the same)
+  let leading = if readable { 4.2pt } else { _leading }
+  let par-spacing = if readable { leading + 1.5pt } else { _leading }
+  let fig-gap = if readable { 8pt } else { 6pt }
+  let table-y = if readable { 4pt } else { 3pt }
 
   set document(title: title) if title != none
   set document(author: authors.map(a => a.name), keywords: keywords)
@@ -106,8 +113,8 @@
   )
   set par(
     justify: true,
-    leading: _leading,
-    spacing: _leading,
+    leading: leading,
+    spacing: par-spacing,
     first-line-indent: _indent,
   )
   set par.line(numbering: "1", numbering-scope: "page") if line-numbers
@@ -146,14 +153,14 @@
     number-align: start,
     indent: _indent,
     body-indent: 0pt,
-    spacing: _leading + 3pt,
+    spacing: leading + 3pt,
   )
   set list(
     marker: box(width: 10.2pt, sym.bullet),
     marker-align: start,
     indent: _indent,
     body-indent: 0pt,
-    spacing: _leading + 3pt,
+    spacing: leading + 3pt,
   )
   show selector.or(list, enum): set block(above: 8pt, below: 8pt)
 
@@ -165,7 +172,7 @@
     link(el.location(), [#el.supplement~#counter(math.equation).display(el.numbering, at: el.location())])
   }
 
-  set figure(placement: auto, gap: 6pt)
+  set figure(placement: auto, gap: fig-gap)
   show figure: set block(breakable: false)
   set figure.caption(position: bottom)
   show figure.where(kind: image): set figure(supplement: [Fig.])
@@ -182,7 +189,7 @@
 
   set table(
     stroke: (_, y) => if y == 0 { (bottom: _thin) },
-    inset: (left: 0pt, right: 1.2em, y: 3pt),
+    inset: (left: 0pt, right: 1.2em, y: table-y),
     align: left,
   )
   show table: it => block(
