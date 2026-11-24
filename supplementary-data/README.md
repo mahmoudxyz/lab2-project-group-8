@@ -11,16 +11,15 @@ The sequence logos of the cleavage-site context
 ### Fig. S2
 
 
-| Metric | von Heijne | SVM |
-|---|---|---|
-| MCC | 0.662 | 0.887 |
-| PPV | 0.633 | 0.911 |
-| Sen | 0.777 | 0.886 |
-| F1 | 0.698 | 0.899 |
-| ACC | 0.927 | 0.978 |
-| Spec | 0.946 | 0.990 |
-| FP rate (all negatives) | 0.054 | 0.010 |
-| FP rate (TM negatives) | 0.251 | 0.082 |
-
+| Feature                                                   | TP   | FN   |
+|-----------------------------------------------------------|------|------|
+| Signal-peptide length (residues)                          | 22   | 26   |
+| Position of the hydrophobic peak (residue)                | 10   | 20   |
+| Maximum hydrophobicity (first 40 residues)                | 3.50 | 2.72 |
+| Mean hydrophobicity of the h-region (residues 6-19)       | 1.94 | 1.04 |
+| Longest hydrophobic stretch (positions above 1.6)         | 9    | 6    |
+| Net charge of the n-region (residues 1-5)                 | 1    | 1    |
+| Best von Heijne cleavage-site score                       | 8.07 | 5.11 |
+| Leucine fraction (first 22 residues)                      | 0.23 | 0.14 |
 
 ![SVM: true positives vs false negatives](svm-tpvsfn.png)
