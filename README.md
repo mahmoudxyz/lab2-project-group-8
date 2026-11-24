@@ -14,7 +14,8 @@ Predicting whether a protein carries a **signal peptide**, from a von Heijne bas
 ## Contents
 
 - [Aim](#aim)
-- [Data](#data)
+- [Code](##code)
+- [Data](##data)
 - [Supplementary Data](supplementary-data/README.md)
 - [Von Heijne baseline](#von-heijne-baseline)
 - [SVM predictor](#svm-predictor)
@@ -25,6 +26,26 @@ Predicting whether a protein carries a **signal peptide**, from a von Heijne bas
 
 Build and evaluate a classifier (von Heijne baseline + SVM) that predicts, from a
 protein sequence, whether it carries a signal peptide (positive) or not (negative).
+
+## Code
+
+### Notebooks
+
+The analysis is in the notebooks, which are meant to be run in order. See the [notebooks README](notebooks/README.md) for details.
+
+1. [Data collection](notebooks/01_data_collection.ipynb): retrieve positive and negative sequences from UniProtKB/Swiss-Prot.
+2. [Preprocessing](notebooks/02_train_benchmark_split.ipynb): remove redundancy and split into training and benchmark sets.
+3. [Statistics and visualization](notebooks/03_statistics_visualization.ipynb): summary statistics and plots of the dataset.
+4. [von Heijne method](notebooks/04_von_heijne.ipynb): weight-matrix baseline.
+5. [Support vector machine](notebooks/05_svm.ipynb): feature extraction, feature selection and SVM.
+
+### Scripts
+
+The `src/` folder has two small helper scripts, described in the [src README](src/README.md). They only keep the notebooks shorter. The methods themselves are written in the notebooks, and the results do not depend on the scripts.
+
+- [`protein_db.py`](src/protein_db.py): loads the datasets into DuckDB and runs queries on them.
+- [`von_heijne.py`](src/von_heijne.py): computes the von Heijne score of a sequence.
+
 
 ## Data
 
