@@ -28,7 +28,7 @@ abstract: (
   #link("mailto:mozhde.asadimonfared@studio.unibo.it")[Asadimonfared]
 ],
   "Supplementary information": [Supplementary data are available at #link(
-    "https://github.com/mahmoudxyz/lab2-project-group-8/supplementary-data")[https://github.com/mahmoudxyz/lab2-project-group-8/supplementary-data].],
+    "https://github.com/mahmoudxyz/lab2-project-group-8/tree/main/supplementary-data")[github.com/mahmoudxyz/lab2-project-group-8/tree/main/supplementary-data].],
 ),
   year: [2026],
 )
