@@ -10,4 +10,4 @@ The sequence logos of the cleavage-site context
 
 ### Fig. S2
 
-![SVM: true positives vs false negatives](supplementary-data/svm-tpvsfn.png)
+![SVM: true positives vs false negatives](svm-tpvsfn.png)
