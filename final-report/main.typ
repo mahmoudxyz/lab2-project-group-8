@@ -16,26 +16,30 @@
     [Bioinformatics, Bologna University, Italy],
   ),
 
-  abstract: (
-    "Motivation": lorem(45),
-    "Results": lorem(35),
-    "Availability and implementation": lorem(18),
-    "Contact": link("mailto:mahmoud.ahmedmohamed@studio.unibo.it")[Ibrahim],
-    "Supplementary information": [Supplementary data are available at _Bioinformatics_ online.],
-  ),
-  keywords: ("bioinformatics", "template"),
+abstract: (
+  "Motivation": [Signal peptides (SPs) direct proteins to the secretory pathway, and predicting them is a key step in functional annotation. We compare a von Heijne weight matrix with a support vector machine (SVM) trained on physico-chemical features of the protein N-terminus.],
+  "Results": [On a non-redundant eukaryotic benchmark, the SVM reaches an MCC of 0.887, against 0.662 for the baseline. It also lowers the false-positive rate on proteins with an N-terminal transmembrane helix from 25.1% to 8.2%.],
+  "Availability and implementation": [Code and data are available at #link("https://github.com/mahmoudxyz/lab2-project-group-8/")[https://github.com/mahmoudxyz/lab2-project-group-8/] 
+  .],
+ "Contact": [
+  #link("mailto:lama.alwannas@studio.unibo.it")[Alwanas],
+  #link("mailto:salman.ahmad11@studio.unibo.it")[Ahmad],
+  #link("mailto:mahmoud.ahmedmohamed@studio.unibo.it")[Ibrahim],
+  #link("mailto:mozhde.asadimonfared@studio.unibo.it")[Asadimonfared]
+],
+  "Supplementary information": [Supplementary data are available at #link(
+    "https://github.com/mahmoudxyz/lab2-project-group-8/supplementary-data")[https://github.com/mahmoudxyz/lab2-project-group-8/supplementary-data].],
+),
   year: [2026],
-  // copyright: [© The Author 2026. Published by Oxford University Press. All rights reserved.],
-  // line-numbers: true,
 )
 
 = Introduction
 
-Most eukaryotic proteins that are secreted, or that reside in the membranes and lumen of the secretory pathway, carry a short N-terminal signal peptide (SP). This is a stretch of about 15 to 30 residues that directs the nascent protein to the endoplasmic reticulum and is usually removed by a signal peptidase. SPs share a tripartite architecture: a short positively charged n-region, a hydrophobic h-region and a polar c-region that ends at the cleavage site, where small residues are favoured at positions $-3$ and $-1$. // TODO: cite
+Signal peptides (SPs) are short N-terminal sequences that direct proteins into the secretory pathway. In eukaryotes, proteins carrying an SP enter the endoplasmic reticulum and then reach the plasma membrane or the extracellular space through the Golgi. The SP is typically 20 to 30 residues long and is usually cleaved off by a signal peptidase. SPs share an n-h-c architecture: a positively charged n-region near the N-terminus, a hydrophobic h-region forming an $alpha$-helix of about 6 to 15 residues, and a c-region that contains the cleavage site and is made of small uncharged residues. The cleavage site has only a weak common motif, Ala-x-Ala, with small residues at positions $-3$ and $-1$.
 
-Knowing whether a protein carries an SP is a key step in functional annotation and in predicting subcellular localization. SPs can be identified experimentally, for example by N-terminal sequencing, but these methods are slow and expensive, and the number of sequenced proteins grows much faster than the number of characterised ones. Computational predictors are therefore needed to annotate SPs at scale. // TODO: cite
+Knowing whether a protein carries an SP is a key step in functional annotation and in predicting subcellular localization. Experimental localization methods are labour-intensive, time-consuming and limited by reagent availability, so scalable, fast and reproducible in silico predictors are needed.
 
-The first predictors were based on position-specific weight matrices built around the cleavage site (von Heijne). Later methods used neural networks, hidden Markov models and, more recently, deep learning and protein language models (e.g. SignalP, Phobius, DeepSig). // TODO: cite and check the list. A persistent difficulty is the distinction between SPs and the N-terminal transmembrane (TM) helices of membrane proteins, which are also hydrophobic and are a major source of false positives. // TODO: cite
+SP prediction has evolved from scoring matrices to feature-based machine learning and, more recently, deep learning. The first methods were weight matrices by von Heijne @vonHeijne83 @vonHeijne86, followed by feature-based models such as McGeoch's @McGeoch85 and SVM classifiers @Cai03. State-of-the-art tools such as DeepSig @Savojardo18 and SignalP 6.0 @Teufel22 rely on deep learning and protein language models. A persistent difficulty is the confusion with N-terminal transmembrane (TM) helices: the hydrophobic h-region resembles a TM $alpha$-helix, so TM proteins can be misclassified as secretory @Petersen11.
 
 In this work we compare two approaches on the same data and the same splits: a von Heijne weight matrix as a baseline, and a support vector machine (SVM) trained on physico-chemical features of the protein N-terminus, with feature selection by random forest. We build a non-redundant dataset of eukaryotic proteins from UniProtKB/Swiss-Prot, evaluate both methods by cross-validation and on a held-out benchmark set, and study separately their errors on TM proteins. The SVM clearly outperforms the baseline, and most of its remaining false positives are TM proteins.
 

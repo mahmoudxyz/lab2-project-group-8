@@ -171,7 +171,7 @@ Median feature values, true positives (TP, n = 195) vs false negatives (FN, n = 
 The hydrophobic h-region and the small residues at −3 and −1 (the von Heijne motif) are
 clear in the true positives and much weaker in the false negatives.
 
-![Cleavage-site logo: true positives vs false negatives](./final-report/fig_vh_logo_tp_vs_fn.png)
+![Cleavage-site logo: true positives vs false negatives](supplementary-data/fig_vh_logo_tp_vs_fn.png)
 
 ## Git conventions
 
