@@ -15,6 +15,7 @@ Predicting whether a protein carries a **signal peptide**, from a von Heijne bas
 
 - [Aim](#aim)
 - [Data](#data)
+- [Supplementary Data](supplementary-data/README.md)
 - [Von Heijne baseline](#von-heijne-baseline)
 - [SVM predictor](#svm-predictor)
 - [Benchmark comparison](#benchmark-comparison)
@@ -164,7 +165,7 @@ Median feature values, true positives (TP, n = 195) vs false negatives (FN, n = 
 | Best von Heijne cleavage-site score                       | 8.07 | 5.11 |
 | Leucine fraction (first 22 residues)                      | 0.23 | 0.14 |
 
-![SVM: true positives vs false negatives](final-report/fig_svm_tp_vs_fn.png)
+![SVM: true positives vs false negatives](supplementary-data/svm-tpvsfn.png)
 
 **Cleavage-site sequence logo (benchmark):**
 
