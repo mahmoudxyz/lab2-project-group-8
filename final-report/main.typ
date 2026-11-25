@@ -7,9 +7,9 @@
   category: [Bioinformatics],
   authors: (
     (name: "Lama Alwanas", affiliation: 1),
-    (name: "Salman Ahmad", affiliation: 1),
     (name: "Mahmoud Ahmed Mohamed Mohamed Ibrahim", affiliation: 1),
     (name: "Mozhdeh Asadimonfared", affiliation: 1),
+    (name: "Salman Ahmad", affiliation: 1),
   ),
     running-authors: [Alwanas, Ibrahim,  Asadimonfared and Ahmad],
   affiliations: (
@@ -19,13 +19,14 @@
 abstract: (
   "Motivation": [Signal peptides (SPs) direct proteins to the secretory pathway, and predicting them is a key step in functional annotation. We compare a von Heijne weight matrix with a support vector machine (SVM) trained on physico-chemical features of the protein N-terminus.],
   "Results": [On a non-redundant eukaryotic benchmark, the SVM reaches an MCC of 0.887, against 0.662 for the baseline. It also lowers the false-positive rate on proteins with an N-terminal transmembrane helix from 25.1% to 8.2%.],
-  "Availability and implementation": [Code and data are available at #link("https://github.com/mahmoudxyz/lab2-project-group-8/")[https://github.com/mahmoudxyz/lab2-project-group-8/] 
+  "Availability and implementation": [Code and data are available at #link("https://github.com/mahmoudxyz/lab2-project-group-8/")[https://github.com/mahmoudxyz/lab2-project-group-8/]
   .],
  "Contact": [
   #link("mailto:lama.alwannas@studio.unibo.it")[Alwanas],
-  #link("mailto:salman.ahmad11@studio.unibo.it")[Ahmad],
   #link("mailto:mahmoud.ahmedmohamed@studio.unibo.it")[Ibrahim],
-  #link("mailto:mozhde.asadimonfared@studio.unibo.it")[Asadimonfared]
+  #link("mailto:mozhde.asadimonfared@studio.unibo.it")[Asadimonfared],
+  #link("mailto:salman.ahmad11@studio.unibo.it")[Ahmad]
+
 ],
   "Supplementary information": [Supplementary data are available at #link(
     "https://github.com/mahmoudxyz/lab2-project-group-8/tree/main/supplementary-data")[github.com/mahmoudxyz/lab2-project-group-8/tree/main/supplementary-data].],
@@ -120,7 +121,7 @@ After redundancy removal, the dataset contains 10,186 sequences from 446 organis
 #figure(
   placement: none,
   image("figures/length_kde.png", width: 80%),
-  caption: [Length distributions (log scale) of positive and negative proteins.],
+caption: [Protein length of positive and negative proteins (box plots). Boxes show the quartiles, the line the median, and whiskers extend up to 1.5 × IQR beyond the box, limited to the data range. Outliers are not shown.],
 ) <fig:length>
 
 *Signal peptide length and kingdom.* SPs are short, with a median length of 22 aa and most between 15 and 30 aa, which supports describing each protein by its N-terminal region only. Plant SPs are slightly longer (mean 25.3 aa) than fungal ones (21.5 aa). The fraction of SP proteins also depends on the kingdom, from 15.4% in Metazoa to 3.7% in Fungi.
@@ -138,7 +139,7 @@ After redundancy removal, the dataset contains 10,186 sequences from 446 organis
 #figure(
   placement: none,
   image("figures/logo_train_benchmark.png", width: 80%),
-  caption: [Sequence logos of the cleavage site ($-13$ to $+2$) for the training (n = 881) and benchmark (n = 220) sets.],
+  caption: [Sequence logos of the cleavage site ($-13$ to $+2$) for the training (n = 881) and benchmark (n = 220) sets. One training window was removed because it contained a non-standard residue.],
 ) <fig:logo>
 
 
@@ -169,7 +170,7 @@ The penalty $C$ controls the trade-off between a wide margin and few training er
 
 $ K(bold(x), bold(x)') = exp(-gamma norm(bold(x) - bold(x)')^2), $
 
-and $gamma$ sets its width. No class weights were used, since model selection by MCC already accounts for the class imbalance.
+and $gamma$ sets its width. No class weights were used. Hyperparameters were selected by MCC rather than accuracy, so the selection is not driven by the majority class.
 
 *Feature selection.* Features were ranked with a random forest of $T = 500$ trees, each grown on a bootstrap sample. At every node $t$ the split is chosen to reduce the Gini impurity $G(t) = 1 - sum_c p_(c,t)^2$, where $p_(c,t)$ is the fraction of class $c$ in the node. The importance of a feature is the total impurity decrease of the nodes that split on it, averaged over all trees. The $k$ features with the highest importance were kept and standardised (z-score) with the mean and standard deviation of the training data. The ranking, the scaler and the SVM were always fitted on training data only.
 
@@ -333,15 +334,3 @@ We compared a von Heijne weight matrix and an SVM with random-forest feature sel
 
 
 #bibliography("refs.bib")
-
-// Supplementary figures ()
-//
-// #figure(
-//   image("fig_vh_logo_tp_vs_fn.png", width: 85%),
-//   caption: [Supplementary Fig. S1. Sequence logos of the cleavage-site context ($-13$ to $+2$) for benchmark SPs detected by the von Heijne method (true positives, n = 171) and missed by it (false negatives, n = 49).],
-// )
-//
-// #figure(
-//   image("fig_svm_tp_vs_fn.png", width: 100%),
-//   caption: [Supplementary Fig. S2. Distribution of selected features for benchmark SPs detected by the SVM (TP) and missed by it (FN).],
-// )
