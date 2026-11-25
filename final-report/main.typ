@@ -177,7 +177,7 @@ and $gamma$ sets its width. No class weights were used. Hyperparameters were sel
 
 == Feature extraction
 
-Each protein was described by 51 features in ten groups (@tab:features), all computed from the N-terminus, so that the SVM does not need to locate the cleavage site. Non-standard residues were ignored. We write $n = 22$ for the median SP length of the training set.
+Each protein was described by 51 features in ten groups (@tab:features), all computed from the N-terminus, so that the SVM does not need to locate the cleavage site. Non-standard residues were skipped in the composition and profile features and counted as 0 in the hydrophobic moment and the autocorrelation. We write $n = 22$ for the median SP length of the training set.
 
 #[
   #show figure.where(kind: table): set block(breakable: true)
@@ -204,11 +204,13 @@ Each protein was described by 51 features in ten groups (@tab:features), all com
 
 *Composition.* The composition features are the fractions of the 20 amino acids in the first $n$ residues. The four residue classes are hydrophobic (AVLIMFWC), small (AGSTCPV), charged (DEKR) and polar (NQSTYH); each feature is the fraction of residues in the class. The classes overlap, since some residues (e.g. V, C, S, T) belong to two of them.
 
-*Profiles.* Let $h(x_j)$ be the Kyte-Doolittle hydrophobicity of residue $x_j$. The hydrophobicity profile is the mean of $h$ over a window of 5 residues centred on each of the first 40 positions. Its maximum and mean are features, together with the hydrophobic peak features: the position of the maximum, the maximum in residues 1-20 and in residues 21-40, and the longest run of consecutive positions above 1.6. The charge profile is built in the same way, with charge $+1$ for K and R, $-1$ for D and E, and $0$ otherwise, and the charge features are its maximum and mean plus the net charge of residues 1-5. The helix and sheet features are the maximum and mean of the profiles obtained with the Chou-Fasman propensity scales.
+*Profiles.* A profile gives each residue a number and smooths it with a sliding window of 5 residues centred on each of the first 40 positions (the window is shorter at the start of the sequence). We used the Kyte-Doolittle hydrophobicity scale @Kyte82, a charge scale (+1 for K and R, $-1$ for D and E, 0 otherwise) and the Chou-Fasman propensities for helix and sheet @Chou78. For each profile we keep the maximum and the mean. For the charge we also use the net charge of residues 1-5.
 
-*Regions.* The n-, h- and c-regions of the SP are approximated as residues 1-5, 6 to $n-3$ and $n-4$ to $n+2$. For each region we use its net charge and its mean hydrophobicity.
+*Hydrophobic peak.* Four further features describe the hydrophobicity profile: the position of its maximum (counted from 0), its maximum in residues 1-20 and in residues 21-40, and the longest run of consecutive positions above 1.6. This value is the threshold proposed by Kyte and Doolittle for a window of 19 residues @Kyte82. We use it with a window of 5 as a simple approximation.
 
-*Amphipathicity and autocorrelation.* The hydrophobic moment measures how strongly the hydrophobic residues of a stretch concentrate on one side of an $alpha$-helix, where the residues turn by $100°$ per position. We computed it with the Kyte-Doolittle values on windows of 11 residues over the first 40 residues, and used its maximum and mean. The autocorrelation at lag $d = 1, dots, 5$ is the average product of the standardised hydrophobicity of residues $d$ positions apart, over the first 30 residues. It is high when neighbouring residues have similar hydrophobicity, as in a hydrophobic block.
+*Regions.* The n-, h- and c-regions of the SP are approximated as residues 1-5, 6 to $n-3$ and $n-4$ to $n+2$. For each region we use its net charge and its mean hydrophobicity. The net charge of residues 1-5 is therefore also the n-region charge, so two of the 51 columns are identical.
+
+*Hydrophobic moment and autocorrelation.* The hydrophobic moment @Eisenberg82 measures how strongly the hydrophobic residues of a stretch lie on one side of an $alpha$-helix, where the residues turn by $100°$ per position. We computed it with the Kyte-Doolittle values on windows of 11 residues over the first 40 residues, divided by the window length, and used its maximum and mean. The autocorrelation at lag $d = 1, dots, 5$ is the average product of the standardised hydrophobicity of residues $d$ positions apart over the first 30 residues, standardised with the mean and standard deviation of the 20 Kyte-Doolittle values. It is high when neighbouring residues have similar hydrophobicity, as in a hydrophobic block.
 
 *Von Heijne score.* The last feature is the score $S(x)$ of the von Heijne method, computed on the first 90 residues with a matrix built only from the training proteins of the current run.
 
